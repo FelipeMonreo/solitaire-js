@@ -1,65 +1,94 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Solitaire Custom</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101513">
+  <meta name="description" content="Noir Solitaire — o campanie în 10 niveluri, cărți negre și aurii și o nouă provocare la fiecare masă.">
+  <title>Noir Solitaire · Black & Gold Edition</title>
+  <link rel="icon" href="Assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="Assets/style.css">
+  <script src="Assets/progression.js" defer></script>
+  <script src="Assets/script.js" defer></script>
 </head>
 <body>
-  <div id="win-message" class="hidden">
-    <div class="win-box">
-      <h2>Ai câștigat! 🎉</h2>
-      <p>Felicitări, ai terminat jocul.</p>
-      <button id="win-new-game-btn">Joc nou</button>
-    </div>
-  </div>
-  <header>
-    <h1>Solitaire Custom</h1>
-    <p>O variantă personalizată de solitaire</p>
-  </header>
-
-  <main>
-    <section id="top-area">
-      <div id="deck-area">
-        <h2>Pachet</h2>
-        <div class="card-slot" id="stock"></div>
+  <div class="app-shell">
+    <header class="masthead">
+      <a class="brand" href="./Solitaire-site.html" aria-label="Noir Solitaire, pagina principală">
+        <span class="brand-mark" aria-hidden="true">♠</span>
+        <span><span class="brand-name">NOIR <span>SOLITAIRE</span></span><span class="brand-edition">BLACK & GOLD EDITION</span></span>
+      </a>
+      <div class="header-actions">
+        <span class="edition-note"><span class="tiny-diamond">◆</span> UN JOC DE RĂBDARE ȘI STRATEGIE</span>
+        <button id="help-btn" class="quiet-button" aria-haspopup="dialog"><span aria-hidden="true">?</span> Cum se joacă</button>
       </div>
-
-      <div id="waste-area">
-        <h2>Waste</h2>
-        <div class="card-slot" id="waste"></div>
-      </div>
-
-      <div id="foundation-area">
-        <h2>Foundation</h2>
-        <div class="foundation-row">
-          <div class="card-slot foundation" id="foundation-1"></div>
-          <div class="card-slot foundation" id="foundation-2"></div>
-          <div class="card-slot foundation" id="foundation-3"></div>
-          <div class="card-slot foundation" id="foundation-4"></div>
+    </header>
+    <main>
+      <section class="introduction" aria-labelledby="page-title">
+        <div><p class="eyebrow">CLASICUL JOC. O NOUĂ PROVOCARE.</p><h1 id="page-title">Fiecare mutare <em>contează.</em></h1><p class="intro-copy">Zece niveluri de stăpânit. O singură masă de cucerit.</p></div>
+        <div class="campaign-seal" aria-hidden="true"><span>♠</span><small>THE NOIR COLLECTION</small></div>
+      </section>
+      <section class="game-dashboard" aria-label="Statistici joc">
+        <div class="stat stat-level"><span class="stat-label" id="mode-label">NIVELUL</span><div><strong id="level-value">01</strong><span id="level-total"> / 10</span><span class="difficulty-badge" id="difficulty-label">INIȚIERE</span></div></div>
+        <div class="stat"><span class="stat-label" id="score-label">SCOR CAMPANIE</span><div><strong id="score-value">0</strong><span id="score-total"> / 15.000</span></div></div>
+        <div class="stat"><span class="stat-label">MUTĂRI</span><div><strong id="moves-value">0</strong><span id="moves-total"> / ∞</span></div></div>
+        <div class="stat stat-time"><span class="stat-label">TIMP</span><div><strong id="time-value">00:00</strong><span class="live-dot" aria-hidden="true"></span></div></div>
+      </section>
+      <section class="table-frame" aria-label="Masa de Solitaire">
+        <div class="table-topline"><span><span class="tiny-diamond">◆</span> <span id="table-title">PRIMA MÂNĂ</span></span><span id="rules-summary">Ia-ți timp. Descoperă masa.</span></div>
+        <div class="table-scroll" tabindex="0" aria-label="Tabla de joc; pe ecrane mici poți derula orizontal">
+          <div class="tabletop" id="game-table" aria-busy="true">
+            <section id="top-area" aria-label="Pachet, carte activă și fundații">
+              <div class="draw-piles">
+                <div class="pile-group"><h2>PACHET</h2><button class="card-slot" id="stock" aria-label="Trage o carte din pachet"></button><span class="pile-caption" id="stock-count">24 de cărți</span></div>
+                <div class="pile-group"><h2>ÎN JOC</h2><div class="card-slot" id="waste"><span class="slot-symbol" aria-hidden="true">↗</span></div><span class="pile-caption">Cartea activă</span></div>
+              </div>
+              <div class="table-emblem" aria-hidden="true"><span class="emblem-spade">♠</span><span class="emblem-word">NOIR</span><span class="emblem-line"></span><span class="emblem-caption">PATIENCE IS AN ART</span></div>
+              <div id="foundation-area"><h2>DE LA AS LA REGE</h2><div class="foundation-row">
+                <div class="card-slot foundation" id="foundation-1" data-mark="♠" aria-label="Fundația 1"></div>
+                <div class="card-slot foundation" id="foundation-2" data-mark="♥" aria-label="Fundația 2"></div>
+                <div class="card-slot foundation" id="foundation-3" data-mark="♣" aria-label="Fundația 3"></div>
+                <div class="card-slot foundation" id="foundation-4" data-mark="♦" aria-label="Fundația 4"></div>
+              </div><span class="pile-caption foundation-caption">Patru suite. Un singur obiectiv.</span></div>
+            </section>
+            <section id="tableau-area" aria-label="Cele șapte coloane"><div class="tableau-row">
+              <div class="tableau-column" id="column-1" aria-label="Coloana 1"></div>
+              <div class="tableau-column" id="column-2" aria-label="Coloana 2"></div>
+              <div class="tableau-column" id="column-3" aria-label="Coloana 3"></div>
+              <div class="tableau-column" id="column-4" aria-label="Coloana 4"></div>
+              <div class="tableau-column" id="column-5" aria-label="Coloana 5"></div>
+              <div class="tableau-column" id="column-6" aria-label="Coloana 6"></div>
+              <div class="tableau-column" id="column-7" aria-label="Coloana 7"></div>
+            </div></section>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <section id="tableau-area">
-      <h2>Tableau</h2>
-      <div class="tableau-row">
-        <div class="tableau-column" id="column-1"></div>
-        <div class="tableau-column" id="column-2"></div>
-        <div class="tableau-column" id="column-3"></div>
-        <div class="tableau-column" id="column-4"></div>
-        <div class="tableau-column" id="column-5"></div>
-        <div class="tableau-column" id="column-6"></div>
-        <div class="tableau-column" id="column-7"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <button id="new-game-btn">Joc nou</button>
-    <button id="restart-btn">Restart</button>
-  </footer>
-  <script src="Assets/script.js"></script>
+        <div class="table-bottomline"><span id="deal-status" role="status">Se pregătește masa…</span><span><span aria-hidden="true">↔</span> Click pentru mutare · Trage pentru control</span></div>
+      </section>
+      <section class="game-toolbar" aria-label="Controale joc">
+        <div class="round-limits"><span><span class="limit-icon" aria-hidden="true">↻</span> Reciclări <strong id="redeals-value">∞</strong></span><span><span class="limit-icon" aria-hidden="true">◇</span> Greșeli <strong id="mistakes-value">0 / ∞</strong></span></div>
+        <div class="game-actions"><button id="restart-btn" class="secondary-button"><span aria-hidden="true">↶</span> Restart</button><button id="new-game-btn" class="primary-button"><span aria-hidden="true">♠</span> Joc nou</button></div>
+      </section>
+      <section class="journey" aria-label="Progres campanie"><div class="journey-heading"><span class="eyebrow" id="journey-title">DRUMUL CĂTRE MĂIESTRIE</span><span id="journey-note">10 niveluri · 15.000 de puncte posibile</span></div><ol id="level-track" class="level-track"></ol></section>
+    </main>
+    <footer class="site-footer"><span>NOIR SOLITAIRE <span class="footer-diamond">◆</span> BLACK & GOLD</span><span>Un moment de liniște. O provocare pentru minte.</span></footer>
+  </div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <dialog id="result-dialog" class="result-dialog" aria-labelledby="result-title">
+    <div class="modal-ornament" id="result-symbol" aria-hidden="true">♠</div><p class="eyebrow" id="result-kicker">NIVEL ÎNCHEIAT</p>
+    <h2 id="result-title">Felicitări, poți trece la următorul nivel!</h2><p id="result-description"></p><div class="result-score" id="result-score"></div>
+    <button id="next-level-btn" class="primary-button">Următorul nivel <span aria-hidden="true">→</span></button>
+    <button id="endless-btn" class="primary-button hidden">Endless play <span aria-hidden="true">∞</span></button>
+    <button id="retry-btn" class="primary-button hidden">Reîncearcă nivelul</button>
+    <button id="fresh-deal-btn" class="secondary-button hidden">Altă împărțire</button>
+    <button id="campaign-reset-btn" class="text-button hidden">Reia campania de la nivelul 1</button>
+  </dialog>
+  <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">
+    <button id="close-help-btn" class="dialog-close" aria-label="Închide instrucțiunile">×</button><p class="eyebrow">ARTA RĂBDĂRII</p><h2 id="help-title">O masă. Câteva reguli.</h2>
+    <ol class="help-rules"><li>Apasă pe <strong>pachet</strong> pentru o carte nouă. Când se golește, îl poți recicla în limita nivelului.</li><li>Un <strong>click pe carte</strong> o mută într-o fundație validă sau pe o coloană validă. Poți muta și secvențe întregi sau poți trage cărțile pentru a alege destinația. Pe tablă, construiește în <strong>ordine descrescătoare, alternând culorile</strong>. Numai un rege poate ocupa o coloană goală.</li><li>Construiește cele patru <strong>fundații de la as la rege</strong>, fiecare într-o singură suită. Simbolurile sloturilor sunt decorative; orice as poate începe o fundație. O carte deja pusă în fundație poate fi adusă înapoi pe tablă prin tragere.</li><li>O tragere din pachet, o reciclare sau o mutare validă consumă <strong>o mutare</strong>. O plasare invalidă pe alt teanc consumă o greșeală. Un click fără destinație validă sau eliberarea în afara teancurilor nu se penalizează.</li><li>De la <strong>42 de cărți în fundații (aproximativ 81%)</strong>, masa se completează automat dacă toate cărțile de pe tablă sunt descoperite și există un final legal în limita mutărilor și reciclărilor disponibile. Fiecare mutare automată se numără normal.</li><li><strong>Restart</strong> reia aceeași împărțire; <strong>Joc nou</strong> oferă altă împărțire la nivelul curent. Scorul rundei se confirmă numai la câștig.</li></ol>
+    <div class="help-callout"><strong>10 niveluri. Maximum 15.000 de puncte.</strong><p>Fiecare victorie valorează până la 1.500 de puncte: 1.000 pentru fundații și până la 500 bonus pentru precizie. Reciclările, greșelile și mutările peste 100 reduc bonusul. La nivelul 10, prima plasare invalidă pierde runda. Endless păstrează o dificultate medie, fără plafon de scor.</p></div>
+    <p class="help-footnote">Dificultatea vine din reguli tot mai restrictive. Nu fiecare împărțire este câștigătoare, iar șansa exactă de câștig nu este estimată. Progresul dintre niveluri se salvează în acest browser.</p>
+    <button id="resume-btn" class="primary-button">Înapoi la masă</button>
+  </dialog>
+  <noscript><p class="noscript">Activează JavaScript pentru a juca Noir Solitaire.</p></noscript>
 </body>
 </html>

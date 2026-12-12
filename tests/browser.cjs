@@ -33,7 +33,7 @@ function findBrowser() {
   return executable;
 }
 
-async function launchBrowser() {
+async function launchBrowser({ reducedMotion = true, width = 1280, height = 1000 } = {}) {
   const executable = findBrowser();
   const profile = mkdtempSync(join(tmpdir(), 'solitaire-tests-'));
   const root = join(__dirname, '..');
@@ -41,6 +41,9 @@ async function launchBrowser() {
     ['/Solitaire-site.html', ['Solitaire-site.html', 'text/html; charset=utf-8']],
     ['/Assets/style.css', ['Assets/style.css', 'text/css; charset=utf-8']],
     ['/Assets/script.js', ['Assets/script.js', 'text/javascript; charset=utf-8']],
+    ['/Assets/progression.js', ['Assets/progression.js', 'text/javascript; charset=utf-8']],
+    ['/Assets/card-back.webp', ['Assets/card-back.webp', 'image/webp']],
+    ['/Assets/favicon.svg', ['Assets/favicon.svg', 'image/svg+xml']],
   ]);
   const server = createServer((request, response) => {
     const path = new URL(request.url, 'http://localhost').pathname;
@@ -140,18 +143,22 @@ async function launchBrowser() {
     await send('Runtime.enable');
     await send('Network.enable');
     await send('Page.enable');
+    await send('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-motion', value: reducedMotion ? 'reduce' : 'no-preference' }],
+    });
     await send('Emulation.setDeviceMetricsOverride', {
-      width: 1280, height: 1000, deviceScaleFactor: 1, mobile: false,
+      width, height, deviceScaleFactor: 1, mobile: false,
     });
 
     return {
       send, evaluate, errors, close,
-      async reset() {
+      async reset({ clearStorage = true } = {}) {
         errors.length = 0;
+        if (clearStorage) await evaluate('try { localStorage.clear(); } catch {}');
         await evaluate('globalThis.__previousTestDocument = true');
         await send('Page.navigate', { url: `${origin}/Solitaire-site.html` });
-        for (let attempt = 0; attempt < 100; attempt++) {
-          if (await evaluate('!globalThis.__previousTestDocument && document.readyState === "complete" && typeof deck !== "undefined" && deck.length === 24')) return;
+        for (let attempt = 0; attempt < 200; attempt++) {
+          if (await evaluate('!globalThis.__previousTestDocument && document.readyState === "complete" && typeof gameStatus !== "undefined" && gameStatus !== "dealing" && !busy')) return;
           await delay(25);
         }
         throw new Error('The game did not finish loading.');
